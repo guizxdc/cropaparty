@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { ArrowLeft, MessageCircle, Clock, PartyPopper } from "lucide-react";
-import { formatBRL } from "./TicketSelector";
+import { formatBRL } from "@/lib/format";
 
 const WHATSAPP_NUMBER = "5571991850295"; // +55 71 99185-0295
 

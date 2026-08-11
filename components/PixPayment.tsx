@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ArrowLeft, Copy, Check, TriangleAlert } from "lucide-react";
-import { formatBRL } from "./TicketSelector";
+import { formatBRL } from "@/lib/format";
 
 const PIX_KEY = "09261815561";
 

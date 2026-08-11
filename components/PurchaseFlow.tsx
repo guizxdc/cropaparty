@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import TicketSelector, { PRICE } from "./TicketSelector";
+import TicketSelector from "./TicketSelector";
 import Checkout from "./Checkout";
 import PixPayment from "./PixPayment";
 import WhatsAppConfirmation from "./WhatsAppConfirmation";
 
 type Step = "select" | "details" | "payment" | "confirm";
 
-export default function PurchaseFlow() {
+export default function PurchaseFlow({ price }: { price: number }) {
   const [step, setStep] = useState<Step>("select");
   const [quantity, setQuantity] = useState(1);
   const [names, setNames] = useState<string[]>([""]);
@@ -23,7 +23,7 @@ export default function PurchaseFlow() {
     });
   }, [quantity]);
 
-  const total = quantity * PRICE;
+  const total = quantity * price;
 
   return (
     <section id="comprar" className="relative py-20 sm:py-28 px-5">
@@ -42,6 +42,7 @@ export default function PurchaseFlow() {
           {step === "select" && (
             <TicketSelector
               quantity={quantity}
+              price={price}
               onChangeQuantity={setQuantity}
               onContinue={() => setStep("details")}
             />

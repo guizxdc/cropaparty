@@ -1,24 +1,20 @@
 "use client";
 
 import { Minus, Plus } from "lucide-react";
-
-const PRICE = 15;
-const MAX_TICKETS = 10;
-
-function formatBRL(value: number) {
-  return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-}
+import { MAX_TICKETS, formatBRL } from "@/lib/format";
 
 export default function TicketSelector({
   quantity,
+  price,
   onChangeQuantity,
   onContinue,
 }: {
   quantity: number;
+  price: number;
   onChangeQuantity: (q: number) => void;
   onContinue: () => void;
 }) {
-  const total = quantity * PRICE;
+  const total = quantity * price;
 
   const dec = () => onChangeQuantity(Math.max(1, quantity - 1));
   const inc = () => onChangeQuantity(Math.min(MAX_TICKETS, quantity + 1));
@@ -35,7 +31,7 @@ export default function TicketSelector({
       <div className="mt-6 flex items-center justify-between glass rounded-2xl p-5">
         <div>
           <p className="text-sm text-bone/60">Preço unitário</p>
-          <p className="text-2xl font-display text-gold-200">{formatBRL(PRICE)}</p>
+          <p className="text-2xl font-display text-gold-200">{formatBRL(price)}</p>
         </div>
 
         <div className="flex items-center gap-4">
@@ -79,5 +75,3 @@ export default function TicketSelector({
     </div>
   );
 }
-
-export { PRICE, MAX_TICKETS, formatBRL };

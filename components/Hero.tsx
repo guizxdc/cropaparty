@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarDays, CupSoda, Ticket } from "lucide-react";
+import { Ticket } from "lucide-react";
 
 export default function Hero() {
   const scrollToBuy = () => {
@@ -8,17 +8,10 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative min-h-[100svh] flex items-end sm:items-center overflow-hidden">
-      {/* Background image — replace /public/hero.png with the CROPA FEST flyer/photo */}
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('/hero.png')" }}
-        role="img"
-        aria-label="CROPA FEST"
-      />
-      {/* Dark gradient overlay for legibility */}
-      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/80 to-ink/50" />
-      <div className="absolute inset-0 bg-radial-fade" />
+    <section className="relative overflow-hidden">
+      {/* Ambient background tone behind the artwork */}
+      <div className="absolute inset-0 bg-ink" aria-hidden="true" />
+      <div className="absolute inset-0 bg-radial-fade" aria-hidden="true" />
 
       {/* Drifting gold glow particles ("smoke") — decorative, aria-hidden */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
@@ -37,43 +30,24 @@ export default function Hero() {
         ))}
       </div>
 
-      <div className="relative z-10 mx-auto max-w-6xl w-full px-5 pb-28 sm:pb-16 pt-32 sm:pt-24">
-        <div className="animate-fadeUp max-w-xl">
-          <p className="font-display text-gold-300 tracking-[0.35em] text-sm sm:text-base">
-            VEM AÍ
-          </p>
-          <h1 className="font-display font-display-tight text-6xl sm:text-8xl leading-[0.95] mt-2 text-bone drop-shadow-[0_4px_30px_rgba(0,0,0,0.6)]">
-            CROPA
-            <br />
-            <span className="text-transparent bg-clip-text bg-gold-gradient">FEST</span>
-          </h1>
-          <p className="mt-4 font-display text-xl sm:text-2xl text-gold-100 tracking-wide">
-            A FESTA DA TROPA!
-          </p>
-
-          <div className="mt-7 flex flex-wrap gap-3">
-            <span className="glass rounded-full px-4 py-2 flex items-center gap-2 text-sm">
-              <CalendarDays size={16} className="text-gold-300" />
-              12 de Setembro — Sábado
-            </span>
-            <span className="glass rounded-full px-4 py-2 flex items-center gap-2 text-sm">
-              <Ticket size={16} className="text-gold-300" />
-              Ingresso R$ 15
-            </span>
-            <span className="glass rounded-full px-4 py-2 flex items-center gap-2 text-sm">
-              <CupSoda size={16} className="text-gold-300" />
-              + bebida da sua preferência
-            </span>
-          </div>
-
-          <button
-            onClick={scrollToBuy}
-            className="mt-9 inline-flex items-center gap-2 rounded-full bg-gold-gradient px-8 py-4 text-base sm:text-lg font-bold text-ink shadow-goldGlow transition-transform duration-300 hover:scale-105 hover:shadow-goldGlowLg animate-pulseGlow"
-          >
-            <Ticket size={20} strokeWidth={2.5} />
-            COMPRAR INGRESSO
-          </button>
+      <div className="relative z-10 mx-auto max-w-2xl w-full px-4 pt-20 sm:pt-24 pb-8 sm:pb-12">
+        {/* Official CROPA FEST artwork — replace /public/hero.png to update it */}
+        <div className="animate-fadeUp rounded-2xl overflow-hidden shadow-goldGlowLg ring-1 ring-gold-400/25">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/hero.png"
+            alt="CROPA FEST — Vem aí! 12 de Setembro, Sábado. Ingresso R$15 + bebida da sua preferência."
+            className="w-full h-auto block"
+          />
         </div>
+
+        <button
+          onClick={scrollToBuy}
+          className="mt-6 w-full sm:w-auto sm:mx-auto sm:flex inline-flex items-center justify-center gap-2 rounded-full bg-gold-gradient px-8 py-4 text-base sm:text-lg font-bold text-ink shadow-goldGlow transition-transform duration-300 hover:scale-105 hover:shadow-goldGlowLg animate-pulseGlow"
+        >
+          <Ticket size={20} strokeWidth={2.5} />
+          COMPRAR INGRESSO
+        </button>
       </div>
     </section>
   );

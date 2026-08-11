@@ -1,8 +1,9 @@
 "use client";
 
 import { Ticket } from "lucide-react";
+import { formatBRL } from "@/lib/format";
 
-export default function MobileCTA() {
+export default function MobileCTA({ price }: { price: number }) {
   const scrollToBuy = () => {
     document.getElementById("comprar")?.scrollIntoView({ behavior: "smooth" });
   };
@@ -14,7 +15,7 @@ export default function MobileCTA() {
         className="w-full rounded-full bg-gold-gradient py-3.5 font-bold text-ink shadow-goldGlowLg flex items-center justify-center gap-2"
       >
         <Ticket size={18} strokeWidth={2.5} />
-        COMPRAR INGRESSO — R$15
+        COMPRAR INGRESSO — {formatBRL(price)}
       </button>
     </div>
   );

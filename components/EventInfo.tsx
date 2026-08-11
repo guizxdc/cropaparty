@@ -1,6 +1,7 @@
 "use client";
 
 import { CalendarDays, MapPin, Ticket, CupSoda, Music4, Flame, Users, Zap } from "lucide-react";
+import { formatBRL } from "@/lib/format";
 
 const highlights = [
   { icon: Music4, label: "Boa música" },
@@ -10,7 +11,15 @@ const highlights = [
   { icon: Zap, label: "Energia até o fim" },
 ];
 
-export default function EventInfo() {
+export default function EventInfo({
+  date,
+  location,
+  price,
+}: {
+  date: string;
+  location: string;
+  price: number;
+}) {
   return (
     <section className="relative py-20 sm:py-28 px-5" id="sobre">
       <div className="mx-auto max-w-4xl text-center animate-fadeUp">
@@ -26,9 +35,9 @@ export default function EventInfo() {
         </p>
 
         <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 text-left">
-          <InfoPill icon={CalendarDays} title="Quando" value="12 de Setembro" />
-          <InfoPill icon={MapPin} title="Onde" value="Casa Alugada" />
-          <InfoPill icon={Ticket} title="Ingresso" value="A partir de R$15" />
+          <InfoPill icon={CalendarDays} title="Quando" value={date} />
+          <InfoPill icon={MapPin} title="Onde" value={location} />
+          <InfoPill icon={Ticket} title="Ingresso" value={`A partir de ${formatBRL(price)}`} />
           <InfoPill icon={CupSoda} title="Inclui" value="Bebida à sua escolha" />
         </div>
 

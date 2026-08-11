@@ -2,32 +2,33 @@
 
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { formatBRL } from "@/lib/format";
 
-const faqs = [
-  {
-    q: "Quanto custa o ingresso?",
-    a: "R$ 15,00 por pessoa.",
-  },
-  {
-    q: "Como faço para pagar?",
-    a: "O pagamento é feito via Pix utilizando a chave informada no site.",
-  },
-  {
-    q: "Como confirmo meu ingresso?",
-    a: "Após realizar o Pix, envie o comprovante pelo WhatsApp junto com o nome da pessoa que irá à festa.",
-  },
-  {
-    q: "Posso comprar mais de um ingresso?",
-    a: "Sim. Você pode selecionar a quantidade desejada e informar o nome de cada participante.",
-  },
-  {
-    q: "Onde será a festa?",
-    a: "O evento será realizado em uma casa alugada. Os detalhes do local podem ser informados posteriormente aos participantes confirmados.",
-  },
-];
-
-export default function FAQ() {
+export default function FAQ({ location, price }: { location: string; price: number }) {
   const [open, setOpen] = useState<number | null>(0);
+
+  const faqs = [
+    {
+      q: "Quanto custa o ingresso?",
+      a: `${formatBRL(price)} por pessoa.`,
+    },
+    {
+      q: "Como faço para pagar?",
+      a: "O pagamento é feito via Pix utilizando a chave informada no site.",
+    },
+    {
+      q: "Como confirmo meu ingresso?",
+      a: "Após realizar o Pix, envie o comprovante pelo WhatsApp junto com o nome da pessoa que irá à festa.",
+    },
+    {
+      q: "Posso comprar mais de um ingresso?",
+      a: "Sim. Você pode selecionar a quantidade desejada e informar o nome de cada participante.",
+    },
+    {
+      q: "Onde será a festa?",
+      a: `O evento será realizado em: ${location}. Os detalhes podem ser informados posteriormente aos participantes confirmados.`,
+    },
+  ];
 
   return (
     <section className="py-20 sm:py-28 px-5" id="faq">

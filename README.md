@@ -69,3 +69,40 @@ public/
 - WhatsApp: `+55 71 99185-0295` (em `components/WhatsAppConfirmation.tsx`)
 
 Para alterar qualquer um dos dois, edite a constante no topo do respectivo arquivo.
+
+## Painel administrativo (`/admin`)
+
+Acesse **`/admin`** para trocar **Data**, **Local** e **Preço do ingresso** direto pelo
+navegador, sem precisar editar código. O site inteiro (hero, seção "sobre", seletor de
+ingressos, FAQ, rodapé, botão fixo do celular) atualiza automaticamente com os novos valores.
+
+**Senha padrão:** `cropafest2026`
+
+**Troque a senha antes de publicar!** Defina a variável de ambiente `ADMIN_PASSWORD`:
+
+```bash
+# rodando localmente, crie um arquivo .env.local na raiz do projeto:
+ADMIN_PASSWORD=sua-senha-aqui
+```
+
+Na Vercel: Project Settings → Environment Variables → adicione `ADMIN_PASSWORD`.
+
+### ⚠️ Importante sobre onde os dados ficam salvos
+
+O painel salva as informações em `data/event.json`, um arquivo no próprio servidor.
+- **Rodando localmente ou em um servidor Node tradicional (VPS):** funciona perfeitamente,
+  as alterações persistem normalmente.
+- **Na Vercel (ambiente serverless):** o sistema de arquivos é read-only em produção, então
+  uma alteração feita pelo painel pode não persistir depois de um novo deploy (e, em alguns
+  casos, pode não valer para todos os visitantes ao mesmo tempo). Para produção na Vercel,
+  o ideal é trocar `lib/eventConfig.ts` por um banco de dados simples como
+  [Vercel KV](https://vercel.com/docs/storage/vercel-kv) ou
+  [Upstash Redis](https://upstash.com/) — a função `getEventConfig`/`saveEventConfig` foi
+  isolada nesse único arquivo exatamente para facilitar essa troca depois, sem precisar
+  mexer no resto do site.
+
+### O que o painel NÃO altera
+
+O banner (`public/hero.png`) já tem a data e o preço desenhados na própria imagem. Editar o
+painel atualiza os textos do site, mas não a arte do banner — para isso, é preciso gerar um
+novo banner e substituir o arquivo.
