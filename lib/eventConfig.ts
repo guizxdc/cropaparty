@@ -12,7 +12,7 @@ const CONFIG_PATH = path.join(process.cwd(), "data", "event.json");
 const DEFAULT_CONFIG: EventConfig = {
   date: "12 de Setembro — Sábado",
   location: "Casa Alugada",
-  price: 15,
+  price: 20,
 };
 
 export function getEventConfig(): EventConfig {
